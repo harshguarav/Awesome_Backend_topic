@@ -1,0 +1,167 @@
+What is WebAssembly (WASM)?
+
+Full Form: WebAssembly
+
+A low-level binary instruction format (like bytecode) designed to run inside web browsers (and beyond).
+
+It runs alongside JavaScript in a sandboxed environment.
+
+Goal: Make the web fast enough for heavy applications like games, video editing, CAD, AI, etc.
+
+Think of it as a portable assembly language for the web.
+
+🔹 Why do we need WASM?
+
+JavaScript is:
+
+High-level, flexible, dynamic.
+
+But not as fast for CPU-heavy tasks (e.g., 3D rendering, encryption, ML).
+
+WASM allows you to:
+
+Write in C, C++, Rust, Go (etc.).
+
+Compile it into .wasm (binary).
+
+Run it in the browser almost as fast as native apps.
+
+Example:
+A C++ physics engine → compile to WASM → run inside Chrome/Firefox → performance close to native desktop.
+
+🔹 Features of WASM
+
+Binary Format
+
+.wasm files are compact binary files (fast to load & execute).
+
+There’s also a human-readable .wat (WebAssembly Text format).
+
+Near-Native Speed
+
+Runs much faster than JS for CPU-heavy tasks because it’s closer to machine code.
+
+Portable
+
+Platform-independent: works in browsers, servers, IoT, even standalone runtimes.
+
+Safe & Sandbox
+
+Just like JavaScript, runs inside the browser’s sandbox → no direct access to your system.
+
+Interoperable with JavaScript
+
+You can call WASM functions from JS and vice versa.
+
+Example: JavaScript handles UI, WebAssembly does heavy math.
+
+🔹 WASM Architecture
+
+Engine: Browser’s WASM engine (e.g., V8 in Chrome, SpiderMonkey in Firefox).
+
+Modules: Compiled WASM code is packaged into modules.
+
+Memory: A linear memory (contiguous block) accessible to both WASM and JS.
+
+Stack Machine: WASM is stack-based, instructions push/pop values.
+
+🔹 Life Cycle of WASM Code
+
+Write code in C/C++/Rust.
+
+Compile to .wasm binary using toolchain (like Emscripten or wasm-pack).
+
+Load .wasm file in browser using JavaScript.
+
+Execute exported WASM functions inside web app.
+
+🔹 Example (C++ → WASM → JavaScript)
+
+Step 1: C++ code (add.cpp)
+
+extern "C" {
+  int add(int a, int b) {
+    return a + b;
+  }
+}
+
+
+Step 2: Compile with Emscripten
+
+emcc add.cpp -s WASM=1 -o add.wasm
+
+
+Step 3: Use in JavaScript
+
+fetch("add.wasm").then(response =>
+  response.arrayBuffer()
+).then(bytes =>
+  WebAssembly.instantiate(bytes)
+).then(obj => {
+  console.log("5 + 7 =", obj.instance.exports.add(5, 7));
+});
+
+
+✅ Output: 5 + 7 = 12
+
+🔹 WASM vs JavaScript
+Feature	JavaScript	WebAssembly
+Language Level	High-level, dynamic	Low-level, assembly-like
+Performance	Slower for heavy compute tasks	Near-native speed
+Source Languages	Only JavaScript	C, C++, Rust, Go, etc.
+Use Cases	UI, business logic, DOM	Games, ML, 3D, crypto
+File Format	Text (.js)	Binary (.wasm)
+🔹 Use Cases of WASM
+
+Gaming in Browser (Unreal Engine, Unity export to WASM).
+
+3D Rendering / VR / AR.
+
+Video & Audio Processing (e.g., FFMPEG compiled to WASM).
+
+Cryptography & Blockchain (faster hashing, smart contracts).
+
+Machine Learning (TensorFlow.js can use WASM backend).
+
+Scientific Simulations (physics, chemistry engines).
+
+🔹 Beyond Browsers
+
+WASM isn’t just for browsers:
+
+Server-side: Cloudflare Workers, Node.js can run WASM.
+
+IoT / Edge Computing: Lightweight WASM runtimes.
+
+Smart Contracts: Polkadot, EOS blockchain use WASM.
+
+🔹 Pros and Cons
+
+✅ Pros
+
+Fast (near-native performance)
+
+Portable (same .wasm runs everywhere)
+
+Safe (sandboxed)
+
+Works with existing JavaScript
+
+❌ Cons
+
+Harder to debug (binary)
+
+No direct DOM access (needs JS glue code)
+
+Larger learning curve (toolchains, compilers)
+
+🔹 Future of WASM
+
+WASI (WebAssembly System Interface) → allows WASM to run outside browsers with system calls (like files, sockets).
+
+Multi-threading & SIMD → even faster compute.
+
+More languages will compile to WASM (Python, Java, etc.).
+
+⚡ In one line:
+WebAssembly = Portable, fast, low-level binary that lets the web run heavy apps at native-like speed.
